@@ -83,7 +83,22 @@
     margin-top:0;background:#f1e4e8;color:#8a5a6a;box-shadow:none;font-size:1rem;padding:12px 24px;
     transition:left .25s ease,top .25s ease,transform .25s ease;
   }
-  #noBtn.loose{position:fixed;z-index:20}
+  #noBtn.loose{position:fixed;z-index:40;margin:0}
+
+  /* Getting angry */
+  body{transition:background .8s ease}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s ease}
+  body.mad1::before{opacity:1;background:linear-gradient(160deg,#ffd2bd 0%,#ffe6d6 50%,#ffb59a 100%)}
+  body.mad2::before{opacity:1;background:radial-gradient(circle at 50% 30%,#ff6b6b 0%,#e03131 55%,#a51111 100%)}
+  body.mad2 #s4 .card{background:rgba(255,240,240,.92);box-shadow:0 0 0 4px #ff8787,0 18px 50px rgba(120,0,0,.45)}
+  body.mad2 #s4 h2{color:#c92a2a}
+  body.mad2 .avatar{border-color:#ff6b6b;filter:saturate(1.3) hue-rotate(-12deg)}
+  body.mad2 #tease{color:#c92a2a;font-weight:600;font-style:normal}
+  .mood{position:absolute;right:-6px;top:-6px;font-size:2.3rem;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .mood.show{transform:scale(1)}
+  .avatar-wrap{position:relative;display:inline-block}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%{transform:translateX(-10px) rotate(-1deg)}40%{transform:translateX(9px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
   #tease{min-height:26px;margin-top:16px;color:#d6336c;font-style:italic;font-size:.95rem}
 
   /* Yes */
@@ -186,8 +201,11 @@
 <!-- 4: Question -->
 <section class="stage" id="s4">
   <div class="card">
-    <img class="avatar" src="photos/us-2.jpg" alt="">
-    <h2>Suparna, do you like me? 🥺</h2>
+    <div class="avatar-wrap">
+      <img class="avatar" src="photos/us-2.jpg" alt="">
+      <span class="mood" id="mood">😠</span>
+    </div>
+    <h2 id="ask">Suparna, do you like me? 🥺</h2>
     <div class="btn-row">
       <button class="btn" id="yesBtn">Yes 💖</button>
       <button class="btn" id="noBtn">No 🙈</button>
@@ -264,57 +282,83 @@ function typeLetter(){
   })();
 }
 
-/* the runaway No button */
-const noBtn = $('#noBtn'), yesBtn = $('#yesBtn'), tease = $('#tease');
+/* the runaway No button: always visible, never pressable */
+const noBtn = $('#noBtn'), yesBtn = $('#yesBtn'), tease = $('#tease'), ask = $('#ask'), mood = $('#mood');
+const btnRow = $('.btn-row');
 const teases = [
   "Are you sure? 🥺",
   "Haha, nice try 😜",
   "The No button is shy 🙈",
   "Wrong button, madam 🤭",
-  "Think again 😏",
-  "This button has trust issues 😅",
-  "Just say Yes already 😤"
+  "Hmm… try the other one 😒",
+  "Suparna. Seriously? 😑",
+  "I'm getting upset now 😤",
+  "Stop touching that button 😠",
+  "WHY are you still trying?! 😡",
+  "That button doesn't even work 💢",
+  "Press. YES. Now. 😡🔥",
+  "I'm not leaving till you say Yes 😤"
 ];
-let tries = 0;
+let tries = 0, lastDodge = 0;
+function setMood(){
+  document.body.classList.toggle('mad1', tries >= 4 && tries < 8);
+  document.body.classList.toggle('mad2', tries >= 8);
+  mood.textContent = tries >= 8 ? '😡' : '😒';
+  mood.classList.toggle('show', tries >= 4);
+  ask.textContent = tries >= 8 ? 'SUPARNA. Do you like me? 😡'
+                  : tries >= 4 ? 'Suparna… do you like me? 😒'
+                  : 'Suparna, do you like me? 🥺';
+  icons.splice(0, icons.length, ...(tries >= 8 ? ['😤','💢','😡','🔥','😠'] : ['💗','💕','💖','🌸','💞','❤️']));
+}
 function dodge(e){
-  if(noBtn.dataset.yes) return;
-  e.preventDefault(); e.stopPropagation();
+  if(e){ e.preventDefault(); e.stopPropagation(); }
+  if(cur !== 4) return;
+  const now = Date.now();
+  if(now - lastDodge < 300) return;   // one tap fires several events; count it once
+  lastDodge = now;
   tries++;
   tease.textContent = teases[Math.min(tries-1, teases.length-1)];
-  yesBtn.style.transform = `scale(${Math.min(1 + tries*0.15, 2)})`;
-  if(navigator.vibrate) navigator.vibrate(20);
-
-  if(tries >= 8){
-    noBtn.textContent = 'Yes 💖';
-    noBtn.dataset.yes = '1';
-    noBtn.style.background = 'linear-gradient(135deg,#ff6b9d,#d6336c)';
-    noBtn.style.color = '#fff';
-    noBtn.style.transform = 'scale(1)';
-    tease.textContent = "See? Even the No button agrees 😌";
-    return;
+  yesBtn.style.transform = `scale(${Math.min(1 + tries*0.08, 1.7)})`;
+  if(navigator.vibrate) navigator.vibrate(tries >= 8 ? [40,30,40] : 20);
+  setMood();
+  if(tries >= 4){
+    const card = $('#s4 .card');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
   }
+
   const r = noBtn.getBoundingClientRect();
   if(!noBtn.classList.contains('loose')){
-    noBtn.style.left = r.left + 'px'; noBtn.style.top = r.top + 'px';
+    // lift it out to <body> so it is positioned against the screen and never goes off it
+    document.body.appendChild(noBtn);
     noBtn.classList.add('loose');
+    noBtn.style.left = r.left + 'px'; noBtn.style.top = r.top + 'px';
   }
-  const pad = 20, w = r.width, h = r.height;
+  const w = r.width, h = r.height, pad = 16;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
   const yr = yesBtn.getBoundingClientRect();
   let x, y, n = 0;
   do {
-    x = pad + Math.random() * (innerWidth - w - pad*2);
-    y = 90 + Math.random() * (innerHeight - h - 220);
+    x = pad + Math.random() * Math.max(vw - w - pad*2, 1);
+    y = 80 + Math.random() * Math.max(vh - h - 160, 1);
     n++;
-  } while (n < 30 && x < yr.right + 20 && x + w > yr.left - 20 && y < yr.bottom + 20 && y + h > yr.top - 20);
-  requestAnimationFrame(() => {
-    noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px';
-    noBtn.style.transform = `scale(${Math.max(1 - tries*0.08, 0.5)})`;
-  });
+  } while (n < 40 && (
+    (x < yr.right + 16 && x + w > yr.left - 16 && y < yr.bottom + 16 && y + h > yr.top - 16) ||
+    (Math.abs(x - r.left) < w && Math.abs(y - r.top) < h)
+  ));
+  requestAnimationFrame(() => { noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px'; });
 }
 noBtn.addEventListener('touchstart', dodge, {passive:false});
-noBtn.addEventListener('mouseenter', dodge);
-noBtn.addEventListener('click', e => { if(noBtn.dataset.yes) go(5); else dodge(e); });
+noBtn.addEventListener('pointerdown', dodge);
+noBtn.addEventListener('mouseenter', () => dodge());
+noBtn.addEventListener('click', dodge);
 yesBtn.addEventListener('click', () => go(5));
+function resetNo(){
+  tries = 0; tease.textContent = '';
+  yesBtn.style.transform = '';
+  noBtn.classList.remove('loose'); noBtn.removeAttribute('style');
+  btnRow.appendChild(noBtn);
+  setMood();
+}
 
 /* celebration */
 const cv = $('#confetti'), cx = cv.getContext('2d');
@@ -342,7 +386,9 @@ function tick(){
   if(parts.length) raf = requestAnimationFrame(tick); else cx.clearRect(0,0,innerWidth,innerHeight);
 }
 function celebrate(){
-  noBtn.classList.remove('loose'); noBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+  document.body.classList.remove('mad1','mad2');
+  icons.splice(0, icons.length, '💗','💕','💖','🌸','💞','❤️');
   if(navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
   cancelAnimationFrame(raf); burst(); tick();
   setTimeout(() => { burst(); cancelAnimationFrame(raf); tick(); }, 900);
@@ -353,10 +399,7 @@ function celebrate(){
 $('#tellBtn').href = 'https://wa.me/?text=' + encodeURIComponent('Abhi, I said YES 💖🙈');
 
 $('#replayBtn').addEventListener('click', () => {
-  tries = 0; tease.textContent = '';
-  yesBtn.style.transform = '';
-  noBtn.removeAttribute('style'); delete noBtn.dataset.yes;
-  noBtn.classList.remove('loose'); noBtn.textContent = 'No 🙈';
+  resetNo();
   $('#env').classList.remove('open');
   go(0);
 });
