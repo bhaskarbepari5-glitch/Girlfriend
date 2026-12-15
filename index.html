@@ -198,7 +198,7 @@
 <section class="stage on" id="s0">
   <div class="card">
     <h1 class="script shimmer">Hey Suparna</h1>
-    <p class="sub">Someone left a letter for you…</p>
+    <p class="sub">A letter for you…</p>
     <div class="envelope" id="env">
       <div class="env-back"></div>
       <div class="env-letter">For you ♡</div>
@@ -214,7 +214,7 @@
 <section class="stage" id="s1">
   <div class="card">
     <div class="paper"><div id="typed"></div></div>
-    <button class="btn" id="letterBtn" data-go="2">Okay, show me 👀</button>
+    <button class="btn" id="letterBtn" data-go="2">Show me 👀</button>
   </div>
 </section>
 
@@ -224,7 +224,7 @@
     <h2 class="shimmer">Remember this? 🥹</h2>
     <div class="polaroid tilt-l">
       <div class="ph"><img src="photos/us-1.jpg" alt="Abhi and Suparna at the Maidan"></div>
-      <div class="cap">That winter morning at the Maidan</div>
+      <div class="cap">Our winter morning</div>
     </div>
     <div class="dots"><i class="a"></i><i></i><i></i><i></i></div>
     <button class="btn" data-go="3">Next 💕</button>
@@ -237,7 +237,7 @@
     <h2 class="shimmer">And this one… 🙈</h2>
     <div class="polaroid tilt-r">
       <div class="ph"><img src="photos/us-2.jpg" alt="Abhi and Suparna looking at each other"></div>
-      <div class="cap">The way we look at each other</div>
+      <div class="cap">No words needed</div>
     </div>
     <div class="dots"><i></i><i class="a"></i><i></i><i></i></div>
     <button class="btn" data-go="6">Next 💕</button>
@@ -247,10 +247,10 @@
 <!-- 6: Her -->
 <section class="stage" id="s6">
   <div class="card">
-    <h2 class="shimmer">And then there's you… 😍</h2>
+    <h2 class="shimmer">And you… 😍</h2>
     <div class="polaroid tilt-l">
       <div class="ph"><img src="photos/her.jpg" alt="Suparna" style="object-position:50% 20%"></div>
-      <div class="cap">That smile? Illegal.</div>
+      <div class="cap">That smile 🚨</div>
     </div>
     <div class="dots"><i></i><i></i><i class="a"></i><i></i></div>
     <button class="btn" data-go="7">Next 💕</button>
@@ -260,14 +260,14 @@
 <!-- 7: Clips -->
 <section class="stage" id="s7">
   <div class="card">
-    <h2 class="shimmer">Main character energy 🎬</h2>
+    <h2 class="shimmer">My favourite 🎬</h2>
     <div class="clips">
       <video src="photos/clip-1.mp4" poster="photos/clip-1.jpg" muted loop playsinline preload="metadata"></video>
       <video src="photos/clip-2.mp4" poster="photos/clip-2.jpg" muted loop playsinline preload="metadata"></video>
     </div>
-    <p class="sub" style="margin-top:16px">I could watch these on repeat. I actually do. 🙈</p>
+    <p class="sub" style="margin-top:16px">On repeat 🙈</p>
     <div class="dots"><i></i><i></i><i></i><i class="a"></i></div>
-    <button class="btn" data-go="4">One last thing… 🤭</button>
+    <button class="btn" data-go="4">One last thing 🤭</button>
   </div>
 </section>
 
@@ -290,10 +290,10 @@
 <!-- 5: Yes -->
 <section class="stage" id="s5">
   <div class="card">
-    <h1 class="script yes-title" id="yesTitle">Yayy! You said Yes!</h1>
+    <h1 class="script yes-title" id="yesTitle">You said Yes!</h1>
     <p class="sub">I knew it 😌💖</p>
     <div class="meme">
-      <img src="photos/yes-meme.gif" alt="Excited kid meme">
+      <img src="photos/yes-meme-2.gif" alt="Excited kid meme">
       <div class="cap">Abhi right now 👆</div>
     </div>
     <div class="duo">
@@ -301,10 +301,10 @@
       <img src="photos/her.jpg" alt="" style="object-position:50% 20%">
       <img src="photos/us-2.jpg" alt="">
     </div>
-    <div class="note">I like you too, Suparna.<br>A lot. — Abhi ❤️</div>
+    <div class="note">I like you too ❤️<br>— Abhi</div>
     <div class="row2">
       <a class="btn" id="tellBtn" href="#">Tell Abhi 💬</a>
-      <button class="btn ghost" id="replayBtn">Watch again 🔁</button>
+      <button class="btn ghost" id="replayBtn">Replay 🔁</button>
     </div>
   </div>
 </section>
@@ -384,7 +384,7 @@ $('#env').addEventListener('click', () => {
 });
 
 /* ---------- typewriter letter ---------- */
-const letter = "Hey Suparna,\n\nAbhi here 🙈\nI made this little thing just for you.\n\nBefore I ask you something important… let's take a tiny walk down memory lane 💕";
+const letter = "Hey Suparna 🙈\n\nI made this just for you.\n\nLet's take a little walk down memory lane 💕";
 let typing = false;
 function typeLetter(){
   if(typing) return; typing = true;
@@ -401,18 +401,18 @@ function typeLetter(){
 const noBtn = $('#noBtn'), yesBtn = $('#yesBtn'), tease = $('#tease'), ask = $('#ask'), mood = $('#mood');
 const btnRow = $('.btn-row');
 const teases = [
-  "Are you sure? 🥺",
-  "Haha, nice try 😜",
-  "The No button is shy 🙈",
-  "Wrong button, madam 🤭",
-  "Hmm… try the other one 😒",
-  "Suparna. Seriously? 😑",
-  "I'm getting upset now 😤",
-  "Stop touching that button 😠",
-  "WHY are you still trying?! 😡",
-  "That button doesn't even work 💢",
-  "Press. YES. Now. 😡🔥",
-  "I'm not leaving till you say Yes 😤"
+  "Sure? 🥺",
+  "Nice try 😜",
+  "Nope 🙈",
+  "Wrong button 🤭",
+  "Try the other one 😒",
+  "Seriously? 😑",
+  "I'm upset 😤",
+  "Stop it 😠",
+  "WHY?! 😡",
+  "It won't work 💢",
+  "Press YES 😡🔥",
+  "Say Yes 😤"
 ];
 let tries = 0, lastDodge = 0;
 function setMood(){
@@ -420,8 +420,8 @@ function setMood(){
   document.body.classList.toggle('mad2', tries >= 8);
   mood.textContent = tries >= 8 ? '😡' : '😒';
   mood.classList.toggle('show', tries >= 4);
-  ask.textContent = tries >= 8 ? 'SUPARNA. Do you like me? 😡'
-                  : tries >= 4 ? 'Suparna… do you like me? 😒'
+  ask.textContent = tries >= 8 ? 'SUPARNA. Yes or yes? 😡'
+                  : tries >= 4 ? 'Suparna… do you? 😒'
                   : 'Suparna, do you like me? 🥺';
   icons.splice(0, icons.length, ...(tries >= 8 ? ['😤','💢','😡','🔥','😠'] : ['💗','💕','💖','💞','❤️']));
 }
