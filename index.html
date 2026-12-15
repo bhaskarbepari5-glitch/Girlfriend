@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#ffe4ec">
+<title>For Suparna 💌</title>
+<meta property="og:title" content="Suparna, open this 💌">
+<meta property="og:description" content="Someone made something just for you…">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;color:#5a2a3a;
+    background:linear-gradient(160deg,#ffe4ec 0%,#fff5f0 50%,#ffd6e3 100%);
+    user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  }
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .fh{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  .stage{
+    position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 20px);
+    opacity:0;pointer-events:none;transform:translateY(24px) scale(.98);transition:opacity .6s ease,transform .6s ease;
+    overflow-y:auto;
+  }
+  .stage.on{opacity:1;pointer-events:auto;transform:none}
+  .card{
+    width:100%;max-width:400px;margin:auto 0;flex-shrink:0;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 50px rgba(214,51,108,.18);
+  }
+  .script{font-family:'Dancing Script',cursive}
+  h1{font-size:2.1rem;color:#d6336c;line-height:1.2;margin-bottom:10px}
+  h2{font-size:1.45rem;color:#c2255c;line-height:1.35;margin:14px 0 6px}
+  p.sub{font-size:.95rem;color:#8a5a6a;line-height:1.6}
+  .btn{
+    display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:1.05rem;
+    padding:14px 30px;border-radius:999px;color:#fff;margin-top:22px;
+    background:linear-gradient(135deg,#ff6b9d,#d6336c);box-shadow:0 8px 22px rgba(214,51,108,.35);
+    transition:transform .15s;
+  }
+  .btn:active{transform:scale(.95)}
+  .hint{font-size:.8rem;color:#b07a8a;margin-top:14px}
+
+  /* Envelope */
+  .envelope{position:relative;width:250px;height:170px;margin:10px auto 0;cursor:pointer;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .env-body{position:absolute;inset:0;background:#ff8fab;border-radius:14px;box-shadow:0 14px 34px rgba(214,51,108,.3)}
+  .env-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:125px solid transparent;border-right:125px solid transparent;border-top:95px solid #ff6b9d;transform-origin:top;transition:transform .6s;z-index:2}
+  .env-sides{position:absolute;bottom:0;left:0;width:0;height:0;border-left:125px solid #ffb3c6;border-right:125px solid #ffb3c6;border-top:85px solid transparent;border-radius:0 0 14px 14px;z-index:1}
+  .seal{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:2.2rem;z-index:3;transition:opacity .3s}
+  .envelope.open .env-flap{transform:rotateX(180deg)}
+  .envelope.open .seal{opacity:0}
+
+  /* Letter */
+  #typed{font-size:1.05rem;line-height:1.75;text-align:left;min-height:190px;white-space:pre-line}
+  #typed::after{content:'|';color:#d6336c;animation:blink .8s infinite}
+  #typed.done::after{content:''}
+  @keyframes blink{50%{opacity:0}}
+  #letterBtn{opacity:0;transition:opacity .5s}
+  #letterBtn.show{opacity:1}
+
+  /* Polaroid */
+  .polaroid{background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 14px 36px rgba(90,42,58,.22);margin:6px auto 0;max-width:300px}
+  .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block}
+  .polaroid .cap{font-family:'Dancing Script',cursive;font-size:1.45rem;color:#5a2a3a;margin-top:10px;line-height:1.3}
+  .tilt-l{transform:rotate(-3deg)} .tilt-r{transform:rotate(3deg)}
+  .clips{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .clips video{width:48%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:5px solid #fff;box-shadow:0 10px 24px rgba(90,42,58,.22);background:#f3d9e1}
+  .clips video:first-child{transform:rotate(-2deg)} .clips video:last-child{transform:rotate(2deg)}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#f3b6c8}
+  .dots i.a{background:#d6336c;width:22px;border-radius:6px}
+
+  /* Question */
+  .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:5px solid #fff;box-shadow:0 10px 26px rgba(214,51,108,.3);animation:bob 2.4s ease-in-out infinite}
+  .btn-row{position:relative;display:flex;gap:14px;justify-content:center;align-items:center;margin-top:24px;min-height:70px}
+  #yesBtn{margin-top:0;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  #noBtn{
+    margin-top:0;background:#f1e4e8;color:#8a5a6a;box-shadow:none;font-size:1rem;padding:12px 24px;
+    transition:left .25s ease,top .25s ease,transform .25s ease;
+  }
+  #noBtn.loose{position:fixed;z-index:20}
+  #tease{min-height:26px;margin-top:16px;color:#d6336c;font-style:italic;font-size:.95rem}
+
+  /* Yes */
+  .meme{background:#fff;padding:10px 10px 14px;border-radius:8px;box-shadow:0 14px 36px rgba(90,42,58,.22);width:200px;margin:14px auto 0;transform:rotate(-2deg)}
+  .meme img{width:100%;border-radius:4px;display:block}
+  .meme .cap{font-weight:700;font-size:.95rem;margin-top:8px;color:#5a2a3a}
+  .duo{display:flex;justify-content:center;margin-top:18px}
+  .duo img{width:104px;height:134px;object-fit:cover;border:5px solid #fff;border-radius:6px;box-shadow:0 10px 24px rgba(90,42,58,.2);position:relative}
+  .duo img:first-child{transform:rotate(-7deg) translateY(8px);margin-right:-16px}
+  .duo img:nth-child(2){transform:translateY(-6px);margin-right:-16px}
+  .duo img:last-child{transform:rotate(6deg) translateY(8px)}
+  .note{font-family:'Dancing Script',cursive;font-size:1.5rem;color:#c2255c;margin-top:18px;line-height:1.35}
+  .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .row2 .btn{padding:12px 20px;font-size:.95rem;margin-top:18px}
+  .btn.ghost{background:#fff;color:#d6336c;box-shadow:0 6px 16px rgba(214,51,108,.18)}
+  .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+
+<!-- 0: Envelope -->
+<section class="stage on" id="s0">
+  <div class="card">
+    <h1 class="script">Hey Suparna 💌</h1>
+    <p class="sub">You've got a letter</p>
+    <div class="envelope" id="env">
+      <div class="env-body"></div>
+      <div class="env-sides"></div>
+      <div class="env-flap"></div>
+      <div class="seal">💗</div>
+    </div>
+    <p class="hint">tap the envelope to open</p>
+  </div>
+</section>
+
+<!-- 1: Letter -->
+<section class="stage" id="s1">
+  <div class="card">
+    <div id="typed"></div>
+    <button class="btn" id="letterBtn" data-go="2">Okay, show me 👀</button>
+  </div>
+</section>
+
+<!-- 2: Memory 1 -->
+<section class="stage" id="s2">
+  <div class="card">
+    <h2>Remember this? 🥹</h2>
+    <div class="polaroid tilt-l">
+      <img src="photos/us-1.jpg" alt="Abhi and Suparna at the Maidan">
+      <div class="cap">That winter morning at the Maidan ☀️</div>
+    </div>
+    <div class="dots"><i class="a"></i><i></i><i></i><i></i></div>
+    <button class="btn" data-go="3">Next 💕</button>
+  </div>
+</section>
+
+<!-- 3: Memory 2 -->
+<section class="stage" id="s3">
+  <div class="card">
+    <h2>And this one… 🙈</h2>
+    <div class="polaroid tilt-r">
+      <img src="photos/us-2.jpg" alt="Abhi and Suparna looking at each other">
+      <div class="cap">The way we look at each other… no words needed</div>
+    </div>
+    <div class="dots"><i></i><i class="a"></i><i></i><i></i></div>
+    <button class="btn" data-go="6">Next 💕</button>
+  </div>
+</section>
+
+<!-- 6: Her -->
+<section class="stage" id="s6">
+  <div class="card">
+    <h2>And then there's you… 😍</h2>
+    <div class="polaroid tilt-l">
+      <img src="photos/her.jpg" alt="Suparna" style="object-position:50% 20%">
+      <div class="cap">That smile? Illegal. 🚨</div>
+    </div>
+    <div class="dots"><i></i><i></i><i class="a"></i><i></i></div>
+    <button class="btn" data-go="7">Next 💕</button>
+  </div>
+</section>
+
+<!-- 7: Clips -->
+<section class="stage" id="s7">
+  <div class="card">
+    <h2>Main character energy 🎬</h2>
+    <div class="clips">
+      <video src="photos/clip-1.mp4" poster="photos/clip-1.jpg" muted loop playsinline preload="metadata"></video>
+      <video src="photos/clip-2.mp4" poster="photos/clip-2.jpg" muted loop playsinline preload="metadata"></video>
+    </div>
+    <p class="sub" style="margin-top:14px">I could watch these on repeat. I actually do. 🙈</p>
+    <div class="dots"><i></i><i></i><i></i><i class="a"></i></div>
+    <button class="btn" data-go="4">One last thing… 🤭</button>
+  </div>
+</section>
+
+<!-- 4: Question -->
+<section class="stage" id="s4">
+  <div class="card">
+    <img class="avatar" src="photos/us-2.jpg" alt="">
+    <h2>Suparna, do you like me? 🥺</h2>
+    <div class="btn-row">
+      <button class="btn" id="yesBtn">Yes 💖</button>
+      <button class="btn" id="noBtn">No 🙈</button>
+    </div>
+    <div id="tease"></div>
+  </div>
+</section>
+
+<!-- 5: Yes -->
+<section class="stage" id="s5">
+  <div class="card">
+    <h1 class="script pop">Yayy! You said YES! 💖</h1>
+    <p class="sub">I knew it 😌</p>
+    <div class="meme">
+      <img src="photos/yes-meme.gif" alt="Excited kid meme">
+      <div class="cap">Abhi right now 👆</div>
+    </div>
+    <div class="duo">
+      <img src="photos/us-1.jpg" alt="">
+      <img src="photos/her.jpg" alt="" style="object-position:50% 20%;z-index:1">
+      <img src="photos/us-2.jpg" alt="">
+    </div>
+    <div class="note">I like you too, Suparna.<br>A lot. ❤️ — Abhi</div>
+    <div class="row2">
+      <a class="btn" id="tellBtn" href="#">Tell Abhi 💬</a>
+      <button class="btn ghost" id="replayBtn">Watch again 🔁</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+let cur = 0;
+function go(n){
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('on'));
+  $('#s'+n).classList.add('on'); cur = n;
+  document.querySelectorAll('video').forEach(v => { if(v.closest('.stage').id === 's'+n){ v.play().catch(()=>{}); } else v.pause(); });
+  if(n === 1) typeLetter();
+  if(n === 5) celebrate();
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+
+/* floating hearts */
+const icons = ['💗','💕','💖','🌸','💞','❤️'];
+function heart(){
+  const h = document.createElement('span');
+  h.className = 'fh'; h.textContent = icons[Math.random()*icons.length|0];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*20) + 'px';
+  h.style.animationDuration = (6 + Math.random()*6) + 's';
+  $('#hearts').appendChild(h);
+  setTimeout(() => h.remove(), 12500);
+}
+setInterval(heart, 700);
+
+/* envelope */
+$('#env').addEventListener('click', () => {
+  $('#env').classList.add('open');
+  if(navigator.vibrate) navigator.vibrate(30);
+  setTimeout(() => go(1), 800);
+});
+
+/* typewriter letter */
+const letter = "Hey Suparna,\n\nAbhi here 🙈\nI made this little thing just for you.\n\nBefore I ask you something important… let's take a tiny walk down memory lane 💕";
+let typing = false;
+function typeLetter(){
+  if(typing) return; typing = true;
+  const el = $('#typed'); el.textContent = ''; el.classList.remove('done');
+  $('#letterBtn').classList.remove('show');
+  const chars = Array.from(letter); let i = 0;
+  (function step(){
+    if(i < chars.length){ el.textContent += chars[i++]; setTimeout(step, chars[i-1] === '\n' ? 180 : 38); }
+    else { el.classList.add('done'); $('#letterBtn').classList.add('show'); typing = false; }
+  })();
+}
+
+/* the runaway No button */
+const noBtn = $('#noBtn'), yesBtn = $('#yesBtn'), tease = $('#tease');
+const teases = [
+  "Are you sure? 🥺",
+  "Haha, nice try 😜",
+  "The No button is shy 🙈",
+  "Wrong button, madam 🤭",
+  "Think again 😏",
+  "This button has trust issues 😅",
+  "Just say Yes already 😤"
+];
+let tries = 0;
+function dodge(e){
+  if(noBtn.dataset.yes) return;
+  e.preventDefault(); e.stopPropagation();
+  tries++;
+  tease.textContent = teases[Math.min(tries-1, teases.length-1)];
+  yesBtn.style.transform = `scale(${Math.min(1 + tries*0.15, 2)})`;
+  if(navigator.vibrate) navigator.vibrate(20);
+
+  if(tries >= 8){
+    noBtn.textContent = 'Yes 💖';
+    noBtn.dataset.yes = '1';
+    noBtn.style.background = 'linear-gradient(135deg,#ff6b9d,#d6336c)';
+    noBtn.style.color = '#fff';
+    noBtn.style.transform = 'scale(1)';
+    tease.textContent = "See? Even the No button agrees 😌";
+    return;
+  }
+  const r = noBtn.getBoundingClientRect();
+  if(!noBtn.classList.contains('loose')){
+    noBtn.style.left = r.left + 'px'; noBtn.style.top = r.top + 'px';
+    noBtn.classList.add('loose');
+  }
+  const pad = 20, w = r.width, h = r.height;
+  const yr = yesBtn.getBoundingClientRect();
+  let x, y, n = 0;
+  do {
+    x = pad + Math.random() * (innerWidth - w - pad*2);
+    y = 90 + Math.random() * (innerHeight - h - 220);
+    n++;
+  } while (n < 30 && x < yr.right + 20 && x + w > yr.left - 20 && y < yr.bottom + 20 && y + h > yr.top - 20);
+  requestAnimationFrame(() => {
+    noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px';
+    noBtn.style.transform = `scale(${Math.max(1 - tries*0.08, 0.5)})`;
+  });
+}
+noBtn.addEventListener('touchstart', dodge, {passive:false});
+noBtn.addEventListener('mouseenter', dodge);
+noBtn.addEventListener('click', e => { if(noBtn.dataset.yes) go(5); else dodge(e); });
+yesBtn.addEventListener('click', () => go(5));
+
+/* celebration */
+const cv = $('#confetti'), cx = cv.getContext('2d');
+let parts = [], raf;
+function sizeCanvas(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize', sizeCanvas); sizeCanvas();
+function burst(){
+  const cols = ['#ff6b9d','#d6336c','#ffd166','#ffb3c6','#c77dff','#ffffff'];
+  for(let i = 0; i < 160; i++){
+    parts.push({x: innerWidth/2, y: innerHeight*0.35, vx:(Math.random()-.5)*14, vy: -Math.random()*14 - 4,
+      s: 5 + Math.random()*6, c: cols[Math.random()*cols.length|0], r: Math.random()*6, vr: (Math.random()-.5)*.3, life: 0,
+      heart: Math.random() < .25});
+  }
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p => {
+    p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    if(p.heart){ cx.font = (p.s*2.4)+'px serif'; cx.fillText('💖',0,0); }
+    else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+    cx.restore();
+  });
+  parts = parts.filter(p => p.y < innerHeight + 40 && p.life < 400);
+  if(parts.length) raf = requestAnimationFrame(tick); else cx.clearRect(0,0,innerWidth,innerHeight);
+}
+function celebrate(){
+  noBtn.classList.remove('loose'); noBtn.style.display = 'none';
+  if(navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
+  cancelAnimationFrame(raf); burst(); tick();
+  setTimeout(() => { burst(); cancelAnimationFrame(raf); tick(); }, 900);
+  setTimeout(() => { burst(); cancelAnimationFrame(raf); tick(); }, 1900);
+  for(let i = 0; i < 25; i++) setTimeout(heart, i*60);
+}
+
+$('#tellBtn').href = 'https://wa.me/?text=' + encodeURIComponent('Abhi, I said YES 💖🙈');
+
+$('#replayBtn').addEventListener('click', () => {
+  tries = 0; tease.textContent = '';
+  yesBtn.style.transform = '';
+  noBtn.removeAttribute('style'); delete noBtn.dataset.yes;
+  noBtn.classList.remove('loose'); noBtn.textContent = 'No 🙈';
+  $('#env').classList.remove('open');
+  go(0);
+});
+</script>
+</body>
+</html>
